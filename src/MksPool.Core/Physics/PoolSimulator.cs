@@ -51,6 +51,15 @@ public sealed class PoolSimulator
         return b;
     }
 
+    /// <summary>Put a ball (active or pocketed) at rest at a position. Only valid while the table is at rest.</summary>
+    public void PlaceBall(int id, Vec2 pos)
+    {
+        var b = Balls[id];
+        b.S = new BallSnapshot { T = Time, Pos = pos, Q = b.Active ? b.S.Q : Quat.Identity, State = MotionState.Stationary, TEnd = double.PositiveInfinity };
+        b.PocketId = -1;
+        b.Version++;
+    }
+
     public void BeginRecording()
     {
         Recording = new Recording(Balls.Count, TrackOrientation);
@@ -70,12 +79,13 @@ public sealed class PoolSimulator
 
     // ------------------------------------------------------------------ running
 
-    /// <summary>Process events until all balls are at rest (or a safety limit trips).</summary>
-    public void RunUntilRest(double maxTime = 600)
+    /// <summary>Process events until all balls are at rest, or until maxDuration seconds of shot time have passed (safety limit).</summary>
+    public void RunUntilRest(double maxDuration = 600)
     {
+        double limit = Time + maxDuration;
         while (_q.Count > 0)
         {
-            if (!ProcessNext(maxTime)) break;
+            if (!ProcessNext(limit)) break;
         }
     }
 

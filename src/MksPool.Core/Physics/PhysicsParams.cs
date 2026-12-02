@@ -62,5 +62,12 @@ public sealed class PhysicsParams
     public double CueSpeedForBallSpeed(double ballSpeed)
         => ballSpeed * BallMass * (1.0 / CueMass + 1.0 / BallMass) / (1.0 + CueTipRestitution);
 
+    /// <summary>Carom / three-cushion balls: 61.5 mm, 205 g, slightly faster cloth.</summary>
+    public static PhysicsParams Carom()
+    {
+        double r = 0.03075;
+        return new PhysicsParams { BallRadius = r, BallMass = 0.205, CushionNoseHeight = 0.635 * 2 * r, MuRoll = 0.008 };
+    }
+
     public PhysicsParams Clone() => (PhysicsParams)MemberwiseClone();
 }

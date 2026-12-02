@@ -3,15 +3,16 @@
 A modular, tunable, **event-driven** pool/billiards physics engine with a Godot 4.7 (C#) front end planned on top.
 One engine, many games: 8-ball is the default ruleset, others plug in.
 
-## Status: Milestone 1 - physics core (complete, 71/71 validation tests passing)
+## Status: Milestone 2 - physics core + rules engine (172/172 tests passing)
 
 | Layer | State |
 |---|---|
-| `MksPool.Core` - pure C# physics (no Godot dependency) | **done** |
-| Validation test suite (`tests/MksPool.Tests`) | **done** |
-| Rules plugin system (8-ball, 9-ball, ...) | next |
+| `MksPool.Core` - event-driven physics (no Godot dependency) | **done** |
+| Rules plugin system + 7 games (8/9/10-ball, straight pool, one-pocket, bank pool, three-cushion) | **done** |
+| `MatchController` (physics + rules + respots/re-racks/ball-in-hand) | **done** |
+| Shot planner + `SimpleBot` (plays full games of every rule set) | **done** (seed of the AI) |
 | Godot 4.7 layer (rendering, camera, cue control, UI, audio) | next |
-| AI, replays, multiplayer | later |
+| Full AI, replays, multiplayer, snooker | later |
 
 ## Quick start
 
@@ -22,6 +23,17 @@ python3 tools/plot_paths.py out                          # render them (needs ma
 ```
 
 Requires the .NET 8 SDK. The core targets `net8.0` and references nothing, so it also runs in a server, another engine, or a console.
+
+## Using it
+
+```csharp
+var rules = RuleSets.Create("8-ball");               // or "9-ball", "10-ball", "straight-pool", "one-pocket", "bank-pool", "three-cushion"
+var match = new MatchController(rules, seed: 1);
+match.PlaceCueBall(new Vec2(-0.6, 0));                // when Turn.BallInHand != None
+var result = match.TakeShot(new ShotParams { Azimuth = 0, Speed = 4, OffsetY = 0.2 },
+                            ShotDeclaration.Call(ball: 8, pocket: 5));   // declaration only when Turn.Call requires it
+// result.Recording.At(ballId, t) -> exact state at any time (for rendering); result.Outcome -> fouls, next player, winner
+```
 
 ## Architecture
 
