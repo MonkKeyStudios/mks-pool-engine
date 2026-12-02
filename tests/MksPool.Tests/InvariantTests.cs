@@ -21,6 +21,12 @@ public static class InvariantTests
     {
         var p = new PhysicsParams(); var t = TableSpec.NineFoot(); double R = p.BallRadius;
 
+        // --- the core must never depend on a game engine
+        {
+            var refs = typeof(Vec2).Assembly.GetReferencedAssemblies().Select(a => a.Name ?? "").ToList();
+            bool pure = refs.All(n => n.StartsWith("System") || n == "netstandard" || n == "mscorlib");
+            H.Check("MksPool.Core references only the .NET base library (no Godot/Unity/UI)", pure, $"({string.Join(", ", refs)})");
+        }
         // --- break shot terminates
         {
             var sw = Stopwatch.StartNew();

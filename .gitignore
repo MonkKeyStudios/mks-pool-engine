@@ -2,4 +2,7 @@ bin/
 obj/
 .godot/
 .vs/
+.idea/
 *.user
+*.zip
+out/

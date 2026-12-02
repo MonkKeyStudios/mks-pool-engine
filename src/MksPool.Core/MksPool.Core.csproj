@@ -7,5 +7,15 @@
     <RootNamespace>MksPool.Core</RootNamespace>
     <AssemblyName>MksPool.Core</AssemblyName>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Version>0.2.0</Version>
+    <PackageId>MksPool.Core</PackageId>
+    <Description>Event-driven pool/billiards physics engine with pluggable rule sets (8-ball, 9-ball, 10-ball, straight pool, one-pocket, bank pool, three-cushion). Engine-independent.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../NOTICE" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>
