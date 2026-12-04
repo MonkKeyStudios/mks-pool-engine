@@ -62,6 +62,10 @@ public sealed class PhysicsParams
     public double CueSpeedForBallSpeed(double ballSpeed)
         => ballSpeed * BallMass * (1.0 / CueMass + 1.0 / BallMass) / (1.0 + CueTipRestitution);
 
+    /// <summary>Inverse of <see cref="CueSpeedForBallSpeed"/>: ball speed from a level, centre hit at a given cue speed.</summary>
+    public double BallSpeedForCueSpeed(double cueSpeed)
+        => cueSpeed * (1.0 + CueTipRestitution) / (BallMass * (1.0 / CueMass + 1.0 / BallMass));
+
     /// <summary>Carom / three-cushion balls: 61.5 mm, 205 g, slightly faster cloth.</summary>
     public static PhysicsParams Carom()
     {

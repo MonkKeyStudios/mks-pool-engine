@@ -7,6 +7,7 @@ public static class SingleBallTests
     {
         var p = new PhysicsParams();
         double g = p.Gravity;
+        H.Near("cue speed <-> ball speed helpers are inverses", p.BallSpeedForCueSpeed(p.CueSpeedForBallSpeed(3.7)), 3.7, 1e-12);
 
         // --- classic: centre-ball stun hit slides, then rolls at exactly 5/7 of initial speed
         {

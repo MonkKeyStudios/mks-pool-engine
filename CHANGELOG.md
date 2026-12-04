@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Add `PhysicsParams.BallSpeedForCueSpeed` (inverse of `CueSpeedForBallSpeed`), needed by front ends to display bot shots.
+
 ## 0.2.0
 - Rules engine: `RuleSet` plugin interface, `ShotReport`, `ShotOutcome`, `MatchController`.
 - Games: 8-ball, 9-ball, 10-ball, straight pool (14.1), one-pocket, bank pool, three-cushion.
